@@ -12,7 +12,7 @@ const HFP_STEPS = [
     bullets: [
       'Entenda como você percebe o seu rosto hoje',
       'Descubra onde sua percepção pode não contar toda a história',
-      'Descubra seu Ponto de Maior Potencial',
+      'Desvende seu ponto de maior potencial',
       'Veja como uma análise proporcional pode trazer uma nova perspectiva'
     ],
     trustRow: ['Análise anatômica', 'Leitura personalizada', 'Sem padrão de beleza'],
@@ -225,9 +225,9 @@ const HFP_OFFER = {
     { title: 'Rotina de Cuidados', body: 'Organize o que você já usa numa sequência clara: limpar, tratar, hidratar, proteger. O app não indica produtos — ele organiza os seus.', image: 'assets/images/offer/rotina-cuidados.jpg' },
     { title: 'Leitura Personalizada', body: 'Análise anatômica das suas proporções e dos três terços faciais para revelar o que seu rosto já possui de melhor.', image: 'assets/images/offer/leitura-personalizada.jpg' }
   ],
-  price: { anchor: '308,00', installments: '5x', amount: '9,80' },
+  price: { anchor: '308,00', cash: '49', installments: '5x', installmentAmount: '10,85' },
   priceBlock1Cta: 'QUERO MEU ACESSO AGORA',
-  priceBlock2Cta: 'COMEÇAR MINHA ANÁLISE',
+  priceBlock2Cta: 'QUERO MEU ACESSO AGORA',
   recapTitle: 'Recapitulando TUDO que você recebe agora',
   recapItems: [
     { label: 'Harmonia Facial Pro (aplicativo)', value: '197' },

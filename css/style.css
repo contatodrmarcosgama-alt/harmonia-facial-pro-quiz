@@ -132,6 +132,13 @@ button, input { font-family: inherit; }
   background-size: 100% 100%, cover;
   background-position: top center, center;
 }
+/* Tela de biografia (authority): o fundo novo tem um círculo claro (retrato
+   em preto e branco) exatamente atrás do título e do subtítulo. Esta camada
+   ônix, só desta tela, escurece mais o topo — onde o texto branco fica sobre
+   a área clara — e menos o meio, para o retrato continuar visível. */
+.hfp-screen--authority.hfp-screen--has-bg[data-screen-id="authority"]::after {
+  background-image: linear-gradient(180deg, rgba(11,15,20,0.78) 0%, rgba(11,15,20,0.72) 22%, rgba(11,15,20,0.5) 45%, rgba(11,15,20,0.62) 70%, rgba(11,15,20,0.82) 100%), var(--hfp-bg-image);
+}
 /* Slides 4, 6 e 8 (break1, break2, break3): o parágrafo de texto ("corpo")
    passa a ficar próximo do centro vertical da tela, sem mover o título
    (nem o subtítulo, na break3) nem o botão — eles continuam exatamente
@@ -281,8 +288,9 @@ button, input { font-family: inherit; }
 .hfp-price-card__product { font-weight: 700; margin: 14px 0 0; font-size: 0.95rem; }
 .hfp-price-card__from { margin: 4px 0 0; font-size: 0.9rem; color: #444; }
 .hfp-price-card__from s { color: var(--danger); }
-.hfp-price-card__amount { font-size: 1.1rem; margin: 4px 0 14px; }
-.hfp-price-card__amount strong { font-size: 1.8rem; }
+.hfp-price-card__amount { font-size: 1.1rem; margin: 4px 0 2px; }
+.hfp-price-card__amount strong { font-size: 2.2rem; }
+.hfp-price-card__installments { font-size: 0.98rem; font-weight: 600; color: #444; margin: 0 0 14px; }
 .hfp-price-card .hfp-btn { border-radius: 0; margin: 0; }
 
 .hfp-recap-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }

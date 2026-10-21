@@ -212,7 +212,8 @@ const HfpComponents = (() => {
         <p class="hfp-price-card__badge">DESCONTO SOMENTE HOJE</p>
         <p class="hfp-price-card__product">HARMONIA FACIAL PRO</p>
         <p class="hfp-price-card__from">de <s>R$${data.price.anchor}</s> por apenas</p>
-        <p class="hfp-price-card__amount">${data.price.installments} <strong>R$${data.price.amount}</strong></p>
+        <p class="hfp-price-card__amount"><strong>R$ ${data.price.cash}</strong> à vista</p>
+        <p class="hfp-price-card__installments">ou ${data.price.installments} de R$ ${data.price.installmentAmount} no cartão</p>
         <a class="hfp-btn hfp-btn--primary" href="${HfpAnalytics.buildCheckoutUrl(HFP_CONFIG.CHECKOUT_URL)}" data-action="${ctaAction}" data-button-id="${buttonId}" data-button-name="${ctaLabel}">
           <span class="hfp-btn__icon">✦</span> ${ctaLabel}
         </a>
