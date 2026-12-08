@@ -294,7 +294,8 @@
         return;
       }
 
-      state.lead = { name, phone };
+      const trap = form.querySelector('input[name="site"]');
+      state.lead = { name, phone, site: trap ? trap.value : '' };
       HfpAnalytics.sendGaEvent('lead_form_submit', { form_id: 'lead_form', validation_status: 'success' });
       HfpAnalytics.sendMetaEvent('Lead', { content_name: 'lead_form', validation_status: 'success' }, 'track');
       submitLead(state.lead);
@@ -303,14 +304,26 @@
     });
   }
 
-  // Ponto único e centralizado para o envio futuro do lead. Hoje não há
-  // integração real (HFP_CONFIG.LEAD_ENDPOINT ainda não foi configurado),
-  // então isso apenas registra o evento local/analytics — nenhuma chamada de
-  // rede é feita até que um endpoint real seja definido em config.js.
+  // Ponto único e centralizado para o envio do lead (planilha + e-mail via
+  // Google Apps Script). Envio "no-cors" com text/plain: não precisa de
+  // resposta e não atrasa a pessoa; keepalive garante o envio mesmo se a
+  // página mudar em seguida.
   function submitLead(lead) {
     if (!HFP_CONFIG.LEAD_ENDPOINT) return;
-    // Quando um endpoint real existir, o envio (fetch/POST) deve acontecer
-    // aqui — e somente aqui — para manter a integração centralizada.
+    try {
+      fetch(HFP_CONFIG.LEAD_ENDPOINT, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          name: lead.name,
+          phone: lead.phone,
+          site: lead.site || '',
+          origem: location.hostname || 'quiz'
+        }),
+        keepalive: true
+      }).catch(() => {});
+    } catch (e) { /* nunca bloquear o funil */ }
   }
 
   function renderOffer() {

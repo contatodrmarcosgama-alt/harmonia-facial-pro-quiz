@@ -203,7 +203,8 @@ const HFP_LEAD_FORM = {
   phoneLabel: 'Seu WhatsApp',
   phonePlaceholder: '(00) 00000-0000',
   phoneError: 'Digite um telefone válido',
-  cta: 'VER MINHA LEITURA'
+  cta: 'VER MINHA LEITURA',
+  privacy: 'Usamos seu nome e WhatsApp só para falar com você sobre o Harmonia Facial PRO. Para pedir a exclusão dos seus dados, escreva para harmoniafacialpro@gmail.com.'
 };
 
 const HFP_OFFER = {

@@ -194,7 +194,9 @@ const HfpComponents = (() => {
             <input type="tel" name="phone" placeholder="${leadData.phonePlaceholder}" inputmode="numeric" autocomplete="tel" required>
             <small class="hfp-field__error" data-role="phone-error" hidden>${leadData.phoneError}</small>
           </label>
+          <input type="text" name="site" class="hfp-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="hfp-btn hfp-btn--primary" type="submit">${leadData.cta} →</button>
+          <p class="hfp-privacy">${leadData.privacy}</p>
         </form>
       </section>
     `;
